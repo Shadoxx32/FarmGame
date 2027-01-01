@@ -17,16 +17,17 @@ public class Plot : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (timeCounter < growthTime && !mature){
-            timeCounter += Time.deltaTime;
-            }
-        else if(!mature)
+        if (!mature)
         {
-            mature = true;
-            Debug.Log(crop + " is ready!");
-            timeCounter = 0;
+            timeCounter += Time.deltaTime;
+            if (timeCounter >= growthTime)
+            {
+                mature = true;
+                Debug.Log(crop + " is ready!");
+            }
         }
-
     }
+
+
     
 }
